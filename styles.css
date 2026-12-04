@@ -105,3 +105,8 @@ html[lang="ja"] .hero .tag { letter-spacing: 0; line-height: 1.32; }
   html { scroll-behavior: auto; }
   .btn, .card { transition: none; }
 }
+
+/* Tutorial article (2026-12-05) */
+.tut-img { max-width: 100%; height: auto; }
+body.doc table { border-collapse: collapse; margin: 16px 0; }
+body.doc th, body.doc td { border: 1px solid var(--line); padding: 6px 10px; font-size: 14px; text-align: left; }

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Generate Google Docs in Bulk from a Google Sheet — Batch Docs</title>
+<meta name="description" content="Turn spreadsheet rows into finished Google Docs (and PDFs) in one run: invoices, certificates, and notices without copying and pasting each document by hand.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="128x128" href="icon-128.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Batch Docs">
+<meta property="og:title" content="How to Generate Google Docs in Bulk from a Google Sheet — Batch Docs">
+<meta property="og:description" content="Turn spreadsheet rows into finished Google Docs (and PDFs) in one run: invoices, certificates, and notices without copying and pasting each document by hand.">
+<meta property="og:url" content="https://batchdocs.globe-ent.com/tutorial-bulk-docs">
+<meta property="og:image" content="https://batchdocs.globe-ent.com/og-image.png">
+</head>
+<body class="doc">
+<nav><span class="brand">Batch Docs</span><a href="index.html">Home</a></nav>
+
+<h1>How to generate Google Docs in bulk from a Google Sheet</h1>
+<p>If you issue the same document over and over — invoices at month-end, certificates after a course, notices to a list of clients — you probably do it the slow way: open the template, copy it, paste in the name, the number, the amount, save it under a new name, and start again for the next row. Every document costs a few minutes and one chance to paste the wrong value into the wrong file.</p>
+<p>This tutorial shows the one-run way: one Google Sheets table, one Google Docs template, and every row becomes a finished document — generated, named, filed, and logged for you.</p>
+<p><strong>Here's what we'll cover:</strong></p>
+<ul>
+<li>What you need before you start</li>
+<li>Step 1: Prepare the spreadsheet</li>
+<li>Step 2: Write the template with placeholders</li>
+<li>Step 3: Install Batch Docs and pick the template and folder</li>
+<li>Step 4: Save the recipe and generate</li>
+<li>Step 5: Check the results</li>
+<li>What changes after the first run</li>
+<li>FAQ</li>
+</ul>
+
+<h2>What you need</h2>
+<ul>
+<li>A Google Sheet where <strong>each row is one document</strong> and each column is one value that changes (client, number, date, item, amount).</li>
+<li>A Google Doc that serves as the template, with placeholders like <code>{{Client}}</code> where the values go.</li>
+<li>The Batch Docs add-on (free plan: 25 documents a month, full feature set). Its Marketplace listing is in the final stage of review — see the availability note in Step 3.</li>
+</ul>
+<p>That's the whole unit of work: <strong>rows in, documents out.</strong> Nothing leaves your Google account — generation happens inside it, and the documents land in a Drive folder you choose.</p>
+
+<h2>Step 1: Prepare the spreadsheet</h2>
+<p>Put the column headers in the first row. Header names become the placeholder names, so keep them short and exact: <code>Client</code>, <code>No</code>, <code>Date</code>, <code>Item</code>, <code>Amount</code>. One row per document after that:</p>
+<table>
+<tr><th>Client</th><th>No</th><th>Date</th><th>Item</th><th>Amount</th></tr>
+<tr><td>Acme KK</td><td>2026-001</td><td>2026-11-10</td><td>Consulting - November</td><td>¥120,000</td></tr>
+<tr><td>Sakura Ltd</td><td>2026-002</td><td>2026-11-10</td><td>Design - November</td><td>¥85,000</td></tr>
+<tr><td>Maple Inc</td><td>2026-003</td><td>2026-11-11</td><td>Support - November</td><td>¥45,000</td></tr>
+</table>
+<p>Format the cells the way the document should read. Batch Docs inserts the <em>displayed</em> value, so an amount formatted as ¥120,000 in the sheet arrives as ¥120,000 in the document — not as a raw 120000.</p>
+<p><img src="assets/tutorial/fig1-sheet.png" alt="The demo spreadsheet: one row per document, with Client, No, Date, Item and Amount columns" width="1280" height="800" class="tut-img"></p>
+
+<h2>Step 2: Write the template with placeholders</h2>
+<p>In Google Docs, write the document once, exactly as it should look, and type placeholders where the row values belong:</p>
+<p><em>Invoice No. {{No}} — Billed to: {{Client}} — Date: {{Date}} — Item: {{Item}} — Amount: {{Amount}}</em></p>
+<p>The placeholder name must match the column header exactly, including capitalisation. Everything else — fonts, tables, logos, page layout — is just your normal document.</p>
+<p><img src="assets/tutorial/fig2-template.png" alt="The template Google Doc with the five placeholders in place" width="1280" height="800" class="tut-img"></p>
+
+<h2>Step 3: Install Batch Docs and pick the template and folder</h2>
+<p><strong>Availability note (December 2026):</strong> Batch Docs is completing its Google Workspace Marketplace review, so the install step below becomes active as soon as the listing is approved. Everything else in this tutorial — the sheet, the template, the recipe — can be prepared today, and the steps work exactly as written once you install. Pro licenses are sold from the <a href="https://batchdocs.globe-ent.com/?utm_source=site&utm_medium=tutorial&utm_campaign=invoice_tutorial#pricing">pricing page</a> and activate as soon as the add-on is installed.</p>
+<p>Install Batch Docs from the Google Workspace Marketplace, then open your spreadsheet and start the add-on from the menu. In the sidebar:</p>
+<ol>
+<li>Choose the template Doc you prepared in Step 2.</li>
+<li>Choose the Drive folder where the generated documents should go.</li>
+</ol>
+<p>The add-on only ever opens the template and the folder you select here — it does not browse or search the rest of your Drive.</p>
+<p><img src="assets/tutorial/fig3-sidebar-template.png" alt="The Batch Docs sidebar: template selected in the Template and output section" width="1280" height="800" class="tut-img"></p>
+<p><a class="btn primary" href="https://batchdocs.globe-ent.com/?utm_source=site&utm_medium=tutorial&utm_campaign=invoice_tutorial#pricing">See plans and pricing</a></p>
+
+<h2>Step 4: Save the recipe and generate</h2>
+<p>Set a file-naming rule (for example, <code>Invoice_{{Client}}_{{No}}</code>) so every generated file is named consistently, then save these settings as a <strong>recipe</strong>. Next month you will not set anything up again — you open the sheet, pick the recipe, and run.</p>
+<p>Click generate. Batch Docs works through the rows and writes the outcome back into your sheet as it goes: a status, a link to each generated file, and the time it was created. If a row fails, the sheet says so on that row instead of failing silently.</p>
+<p><img src="assets/tutorial/fig3b-sidebar-run.png" alt="The sidebar with the file name pattern, output folder and tag mappings set, ready to run" width="1280" height="800" class="tut-img"></p>
+<p><img src="assets/tutorial/fig4-writeback.png" alt="The sheet after a run: every row shows Done, a link to the generated file, and the generation time" width="1280" height="800" class="tut-img"></p>
+
+<h2>Step 5: Check the results</h2>
+<p>Open the output folder. Each row is now a document — and a PDF, if you chose PDF output — with the placeholders replaced by that row's values. Open the first one and check it against the sheet: client, number, date, item, and the formatted amount should match exactly.</p>
+<p><img src="assets/tutorial/fig5-folder.png" alt="The output folder in Drive with the generated documents" width="1280" height="800" class="tut-img"></p>
+<p><img src="assets/tutorial/fig5-doc.png" alt="A generated invoice document with the row values filled in" width="1280" height="800" class="tut-img"></p>
+
+<h2>What changes after the first run</h2>
+<ul>
+<li><strong>The per-document work disappears.</strong> Ten invoices or two hundred certificates take the same single run.</li>
+<li><strong>Transcription errors disappear with it.</strong> Values move from sheet to document as displayed — nobody re-types an amount.</li>
+<li><strong>Files stop scattering.</strong> One naming rule, one folder, every time.</li>
+<li><strong>Progress is visible.</strong> The write-back columns in the sheet are the record of what was generated, when, and where it lives.</li>
+<li><strong>Next month is one click.</strong> The saved recipe holds the template, folder, and naming rule.</li>
+</ul>
+<p>The free plan covers 25 documents a month with the full feature set — enough to run a real monthly batch and see whether it fits your work. <strong>Pro (US$9/month or US$69/year)</strong> removes the limit for high-volume or daily runs.</p>
+<p><a class="btn primary" href="https://batchdocs.globe-ent.com/?utm_source=site&utm_medium=tutorial&utm_campaign=invoice_tutorial#pricing">See plans and pricing</a></p>
+
+<h2>FAQ</h2>
+<p><strong>When can I install Batch Docs?</strong><br>As soon as its Google Workspace Marketplace listing is approved — it is in the final stage of review. The install then takes under a minute from the listing page, and any Pro license purchased from the pricing page activates on first use.</p>
+<p><strong>Can it generate PDFs as well as Docs?</strong><br>Yes. For each run you choose the output format — Google Doc or PDF — and every row in that run is generated in the format you picked.</p>
+<p><strong>Where do the generated documents go?</strong><br>Into the Drive folder you select in the sidebar — or a folder the add-on creates for you if you have not set one. They are ordinary files in your own account.</p>
+<p><strong>Does the developer see my documents or data?</strong><br>No. Batch Docs runs inside your Google account; your spreadsheet contents and documents are never sent to the developer. The only data the license service receives is your license token and account identifier when you activate Pro. See the <a href="https://batchdocs.globe-ent.com/privacy-policy">Privacy Policy</a>.</p>
+<p><strong>What happens when I reach the free limit?</strong><br>Generation pauses until the next month. Documents you already generated and recipes you saved stay in your account and remain usable — nothing is held back.</p>
+<p><strong>What if a placeholder doesn't match a column?</strong><br>Check the spelling against the header row: placeholders and headers must match exactly. The write-back status on the row will show the problem instead of producing a broken document silently.</p>
+
+<footer>Batch Docs — operated by globe Entertainment. Contact: <a href="https://docs.google.com/forms/d/e/1FAIpQLScVaQK8d8y2f6PzoUDovB6-oS2jhEqHVIiK9E4ARqc-f9UcmQ/viewform">Contact form</a><br><a href="privacy-policy.html">Privacy Policy</a> · <a href="terms-of-service.html">Terms of Service</a> · <a href="refund-policy.html">Refund Policy</a></footer>
+</body>
+</html>
